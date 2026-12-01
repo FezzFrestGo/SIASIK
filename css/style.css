@@ -1,0 +1,332 @@
+/* Sistem Informasi Aspirasi Klinik Kampus UIN Ar-Raniry
+   Tema sederhana kombinasi 2 warna: Hijau Klinik (#1b7a5c) dan Putih (#ffffff) */
+
+:root {
+    --utama: #1b7a5c;       /* Warna 1: Hijau Klinik */
+    --utama-gelap: #145c45; /* Versi lebih gelap untuk hover & footer */
+    --putih: #ffffff;       /* Warna 2: Putih */
+    --latar: #f4f7f6;       /* Latar abu sangat terang */
+    --teks: #222222;
+    --teks-redup: #666666;
+    --garis: #dce3e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: var(--latar);
+    color: var(--teks);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Header */
+.site-header {
+    background: var(--utama);
+    color: var(--putih);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.logo a {
+    color: var(--putih);
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: var(--putih);
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+.main-nav a:hover {
+    background: var(--utama-gelap);
+}
+
+/* Footer */
+.site-footer {
+    background: var(--utama-gelap);
+    color: var(--putih);
+    padding: 1rem 1.5rem;
+    margin-top: auto;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Card */
+.card {
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: var(--utama);
+    font-size: 1.25rem;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--utama);
+    font-size: 1.05rem;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+.form-group input[type="month"],
+.form-group input[type="file"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--garis);
+    border-radius: 5px;
+    font-size: 0.95rem;
+    background: var(--putih);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.hint {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--teks-redup);
+}
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--utama);
+    border-radius: 5px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--utama);
+    color: var(--putih);
+}
+
+.btn-primary:hover {
+    background: var(--utama-gelap);
+}
+
+.btn-outline {
+    background: var(--putih);
+    color: var(--utama);
+}
+
+.btn-outline:hover {
+    background: var(--latar);
+}
+
+.btn-sm {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.85rem;
+}
+
+/* Tabel */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--putih);
+}
+
+th, td {
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--garis);
+    vertical-align: top;
+}
+
+th {
+    background: var(--utama);
+    color: var(--putih);
+}
+
+/* Badge status sederhana */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    border: 1px solid var(--utama);
+}
+
+.badge-menunggu { background: var(--putih); color: var(--utama); }
+.badge-diproses { background: #e3f2ec; color: var(--utama-gelap); }
+.badge-selesai  { background: var(--utama); color: var(--putih); }
+.badge-spam     { background: #f8d7da; color: #842029; border-color: #f5c2c7; }
+.badge-belum    { background: #f1f3f2; color: #555555; border-color: #cccccc; }
+.badge-valid    { background: #e3f2ec; color: var(--utama-gelap); }
+
+/* Alert */
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--garis);
+}
+
+.alert-success { background: #e3f2ec; color: var(--utama-gelap); border-color: var(--utama); }
+.alert-danger  { background: #f8d7da; color: #842029; border-color: #f5c2c7; }
+.alert-info    { background: var(--putih); color: var(--utama); border-color: var(--utama); }
+
+/* Kotak Login / Grid */
+.login-box {
+    max-width: 420px;
+    margin: 1.5rem auto;
+}
+
+.grid-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.menu-box {
+    display: block;
+    padding: 1.1rem;
+    background: var(--putih);
+    border: 1px solid var(--utama);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--utama);
+    text-align: center;
+    font-weight: bold;
+}
+
+.menu-box:hover {
+    background: var(--utama);
+    color: var(--putih);
+}
+
+.stat-box {
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    background: var(--putih);
+}
+
+.stat-box .angka {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--utama);
+    margin: 0.35rem 0 0;
+}
+
+/* Filter */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+}
+
+.filters .form-group {
+    margin-bottom: 0;
+}
+
+.info-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.info-list li {
+    margin-bottom: 0.35rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--teks-redup);
+}
+
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    th, td {
+        padding: 0.5rem;
+        font-size: 0.88rem;
+    }
+}
